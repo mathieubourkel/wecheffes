@@ -1,9 +1,8 @@
 /* ---------- Brand ----------
-   Titles: Gallient. It is used as soon as it is installed on the computer, or as
-   soon as the licensed file is in fonts/ as Gallient.woff2, .otf or .ttf (nothing
-   else to change). Until then, titles show in Italiana.
+   Titles: Italiana for now. When the licensed Gallient file is there, save it as
+   fonts/Gallient.woff2 and add this line under this comment (nothing else to change):
+   @font-face { font-family: "Gallient"; src: url("../fonts/Gallient.woff2") format("woff2"); font-display: swap; }
    Text: Gill Sans where installed, otherwise Cabin, a close match. */
-@font-face { font-family: "Gallient"; src: local("Gallient"), local("Gallient Regular"), local("Gallient-Regular"), url("../fonts/Gallient.woff2") format("woff2"), url("../fonts/Gallient.otf") format("opentype"), url("../fonts/Gallient.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Italiana"; src: url("../fonts/Italiana.ttf"); font-display: swap; }
 @font-face { font-family: "Cabin"; font-weight: 400 700; src: url("../fonts/Cabin.ttf"); font-display: swap; }
 
@@ -392,3 +391,12 @@ nav a { white-space: nowrap; flex: none; }
   header .logo img { width: 90px; }
   header .btn { padding: 10px 13px; font-size: 16px; }
 }
+
+/* ---------- Questions on the quote page ---------- */
+.faq details { border-top: 1.5px solid var(--coral); }
+.faq details:last-child { border-bottom: 1.5px solid var(--coral); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font: 400 clamp(21px, 1.8vw, 27px)/1.2 var(--title); -webkit-text-stroke: .013em currentColor; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--coral); font-size: 1.3em; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq p { padding-bottom: 24px; }
