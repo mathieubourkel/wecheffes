@@ -22,6 +22,32 @@
   if (plates) {
     const list = (copy) => `<ul${copy ? ' aria-hidden="true"' : ""}>${PLATES.map(([photo, dish, id]) => { const c = CHEFFES.find((x) => x.id === id); return `<li><a href="#${id}"${copy ? ' tabindex="-1"' : ""}><img src="${ROOT}images/plates/${photo}.jpg" alt=""><b>${esc(dish)}</b><span>${T.by} ${esc(c.name)}, ${esc(c.country)}</span></a></li>`; }).join("")}</ul>`;
     plates.innerHTML = list(false) + list(true);
+    /* They pass by slowly. Touching, pointing at them or using the arrows pauses them for a moment. */
+    const still = matchMedia("(prefers-reduced-motion: reduce)"), round = () => plates.firstElementChild.offsetWidth;
+    let at = 0, wait = 0, over = false, last = 0;
+    const pause = (ms) => { wait = Math.max(wait, performance.now() + ms); };
+    const step = (now) => {
+      const dt = Math.min(now - last, 60);
+      last = now;
+      if (still.matches || over || now < wait || plates.contains(document.activeElement)) at = plates.scrollLeft;
+      else {
+        at += dt * .034;
+        if (at >= round()) at -= round();
+        plates.scrollLeft = at;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    plates.addEventListener("pointerenter", (e) => { over = e.pointerType === "mouse"; });
+    plates.addEventListener("pointerleave", () => { over = false; });
+    ["touchstart", "touchmove", "touchend", "wheel"].forEach((t) => plates.addEventListener(t, () => pause(3500), { passive: true }));
+    document.querySelectorAll("[data-plates]").forEach((b) => b.addEventListener("click", () => {
+      const way = Number(b.dataset.plates), item = plates.querySelector("li").offsetWidth + 34;
+      pause(4000);
+      if (way < 0 && plates.scrollLeft < item * 2) plates.scrollLeft += round();
+      if (way > 0 && plates.scrollLeft >= round()) plates.scrollLeft -= round();
+      plates.scrollBy({ left: way * item * Math.max(1, Math.floor(plates.clientWidth / item / 2)), behavior: still.matches ? "auto" : "smooth" });
+    }));
   }
 
   /* ---------- Map: portraits around the world, as on the We Cheffes poster ---------- */

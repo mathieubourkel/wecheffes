@@ -1,7 +1,7 @@
 /* Portuguese texts for the profiles, used by the pages in pt/.
    id: [country, dish, dish text, bio paragraph 1, bio paragraph 2] */
 const CHEFFES_PT = {
-  sozgin: ["Turquia", "Lahmacun", "Massa finíssima com carne picada e especiarias, salsa e um fio de limão.",
+  sozgin: ["Turquia", "Etli Kuru Fasulye", "Feijão branco e carne tenra, estufados devagar em tomate e servidos com arroz.",
     "Merhaba! Sou a Sozgin, de Mardin, uma cidade na região curda da Turquia, perto da fronteira com a Síria. Cozinho para as minhas irmãs mais novas e para a família desde os 16 anos, mas foram precisos alguns brunches curdos e turcos para amigos em Lisboa para perceber que o meu passatempo podia ser uma profissão.",
     "Deixe que os meus pratos caseiros o levem até às ruas antigas de Mardin."],
   wadad: ["Líbano", "Fatteh de Beringela", "Beringela a desfazer-se e amêndoas torradas, para partilhar.",
@@ -22,7 +22,7 @@ const CHEFFES_PT = {
   lina: ["Cabo Verde", "Cachupa Rica", "O prato nacional de Cabo Verde: milho, feijão, legumes e carne, horas ao lume.",
     "Olá! Sou a Lina, de Cabo Verde e de São Tomé e Príncipe. Aprendi esta arte de forma intuitiva com a minha mãe, tal como as mães africanas costumam ensinar: poucas palavras e nenhum copo medidor. Ficamos ao lado dela, vemos fazer e, um dia, as mãos já sabem.",
     "Gosto de trabalhar com produtos frescos das hortas comunitárias cultivadas por imigrantes em Lisboa. Sinta a morabeza, a nossa palavra para o carinho de quem recebe bem."],
-  constanca: ["Portugal", "Bacalhau com Natas", "Bacalhau, batata e natas, no forno até ficar douradinho.",
+  constanca: ["Portugal", "Bacalhau com Grão", "Bacalhau com grão-de-bico, cebola e azeitonas pretas.",
     "Olá! Sou a Constança, de Lisboa. Cresci no centro da cidade, num daqueles bairros onde os vizinhos são amigos. Estudei comunicação empresarial, mas a minha verdadeira paixão sempre foi a cozinha.",
     "Durante a pandemia dei um novo rumo à minha vida e criei o meu próprio negócio. Na cozinha, a curiosidade é essencial, e foi assim que aprendi."],
   polly: ["Brasil", "Feijão Tropeiro", "Feijão, farinha de mandioca, ovo e couve, como se faz em Minas.",
@@ -31,7 +31,7 @@ const CHEFFES_PT = {
   luz: ["Peru", "Ceviche", "Peixe fresco, lima, cebola roxa e dois tipos de milho.",
     "¡Hola! Sou a Luz. O meu país começa por P e a capital por L. Podia ser Portugal, mas é... o Peru! Nasci nos Andes, numa cultura muito ligada à Pachamama, a Mãe Terra. Quando a minha família se mudou para Lima, as minhas tias tornaram-se cozinheiras e a cozinha passou a ser o território delas.",
     "Cheguei a Lisboa em 2017 e formei-me com os melhores chefs peruanos em Portugal. Hoje tenho também uma mercearia peruana com a minha irmã."],
-  minna: ["Hong Kong", "Carne de Vaca Estufada à Moda de Hong Kong", "Carne tenra, estufada lentamente com soja e especiarias.",
+  minna: ["Hong Kong", "Chu Hau Ngau Lam", "Peito de vaca estufado à cantonesa, cozinhado devagar com nabo até ficar tenro.",
     "Néih hóu! Sou a Minna, de Hong Kong, onde era artista, sobretudo atriz. Aprendi a cozinhar na universidade, para impressionar os colegas. O meu marido e eu saímos de lá há alguns anos, cansados das tensões políticas e do ritmo de vida stressante.",
     "Em Lisboa comecei com jantares para amigos, sem imaginar que podia ser uma profissão. Fui melhorando a cada evento e hoje tenho orgulho em dizer que sou Cheffe. Para mim, um prato é como um quadro: uma cultura, uma história, as cores e as texturas de uma terra."],
   ploy: ["Tailândia", "Pad Thai", "Massa de arroz salteada com camarão e coentros frescos.",
@@ -43,9 +43,9 @@ const CHEFFES_PT = {
   niyanta: ["Índia", "Chana Masala", "Grão num molho de tomate com especiarias, 100% vegetariano.",
     "Namaste! Sou a Niyanta, da Índia. Sou vegetariana desde que nasci e tenho muitas receitas deliciosas na manga. A minha mãe mostrou-me como a nossa comida vegetariana é rica e variada, e ainda há tanto por descobrir.",
     "Para mim, a comida transporta os ensinamentos indianos de amor, inclusão e proteção."],
-  miriam: ["México", "Tacos de Cochinita", "Carne de porco desfiada, cozinhada devagar com achiote, e cebola roxa em pickle.",
-    "¡Hola! Somos a Miriam e a Milena, mãe e filha, do estado de Morelos, no México. As nossas receitas passam de mães para filhas há quatro gerações, e a Milena é a quarta.",
-    "Das salsas cheias de cor às tortilhas, aos tamales e aos tacos, a nossa cozinha celebra a riqueza do México. ¡Buen provecho!"]
+  eloisa: ["México", "Tacos de Carnitas", "Carne de porco desfiada, cozinhada devagar à moda de Michoacán, com cebola e coentros frescos.",
+    "¡Hola! Sou a Nayeli, e a Eloísa é a minha mãe. Somos de Michoacán, no oeste do México, terra de corundas, uchepos e carnitas. Quando viemos para Lisboa, há dez anos, foi a cozinha dela que nos manteve perto de casa. E, quando não sabia uma receita, ligava à família.",
+    "Aos poucos, os nossos amigos polacos e portugueses renderam-se à verdadeira comida mexicana e incentivaram-nos a sonhar com um restaurante nosso. Deixámos o México, mas ele nunca nos deixou: vem connosco em cada prato que servimos."]
 };
 CHEFFES.forEach((c) => {
   const [country, dish, dishText, ...bio] = CHEFFES_PT[c.id];

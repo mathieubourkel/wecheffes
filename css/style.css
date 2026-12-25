@@ -62,15 +62,15 @@ nav a:not(.btn):hover, nav a[aria-current]:not(.btn) { border-color: currentColo
 
 .plates-band { padding-inline: 0; overflow: hidden; }
 .plates-band .in { padding-inline: var(--gutter); max-width: none; }
-.plates { display: flex; width: max-content; margin-top: 52px; animation: pass 95s linear infinite; }
-.plates:hover, .plates:focus-within { animation-play-state: paused; }
-.plates ul { display: flex; gap: 34px; padding-right: 34px; }
+.plates { position: relative; display: flex; margin-top: 48px; padding-top: 4px; overflow-x: auto; scrollbar-width: none; }
+.plates::-webkit-scrollbar { display: none; }
+.plates-band .rail-head { margin-bottom: 0; }
+.plates ul { flex: none; display: flex; gap: 34px; padding-right: 34px; }
 .plates li:nth-child(even) { margin-top: 56px; }
 .plates a { display: block; width: clamp(190px, 20vw, 290px); text-align: center; text-decoration: none; }
 .plates img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 9px solid #fff; box-shadow: 0 0 0 1.5px var(--coral); margin-bottom: 22px; }
 .plates b { display: block; font: 400 27px/1.15 var(--title); margin: 0 auto 6px; text-wrap: balance; }
 .plates span { display: block; font-size: 16px; line-height: 1.35; }
-@keyframes pass { to { transform: translateX(-50%); } }
 
 
 /* ---------- Cheffes ---------- */
@@ -151,8 +151,6 @@ dialog::backdrop { background: #251713b3; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .plates { animation: none; width: auto; overflow-x: auto; }
-  .plates ul + ul { display: none; }
 }
 
 h1, h2, h3, blockquote, .plates b, .face b { -webkit-text-stroke: .013em currentColor; }
@@ -400,3 +398,37 @@ nav a { white-space: nowrap; flex: none; }
 .faq summary::after { content: "+"; flex: none; color: var(--coral); font-size: 1.3em; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
 .faq p { padding-bottom: 24px; }
+
+/* The dishes keep their arrows on phones */
+@media (max-width: 620px) {
+  .plates-band .arrows { display: flex; }
+  .plates-band .arrows button { width: 48px; height: 48px; }
+}
+
+/* ---------- Dark mode ----------
+   Used only when the visitor's phone or computer is set to dark. The normal design above is not affected. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --sand: #49301c; --soft: #32221a; --rose: #46242f; --blush: #5e2a3b; --berry: #f0a9bd; --coral: #ff8f68; --red: #ffa98c; --ink: #fbeedd;
+  }
+  body, dialog { background: #211612; }
+  dialog { box-shadow: 0 0 0 1px #fbeedd26; }
+  dialog::backdrop { background: #0d0807cc; }
+  /* Yellow stays yellow, with dark text on it */
+  .hero, .sun, .close, .arrows button:hover { --coral: #e14d29; --red: #9d2323; --ink: #251713; color: var(--ink); }
+  .skip:focus, .profile-poster { background: var(--soft); }
+  header .logo img, footer .logo img, footer .base a > img { filter: invert(1) sepia(.25); }
+  nav .lang a { box-shadow: 0 0 0 1px #fbeedd40; }
+  nav .lang a[aria-current] { box-shadow: 0 0 0 2px #211612, 0 0 0 3.5px var(--ink); }
+  .plates img { border-color: #46301f; }
+  .land path { fill: #6b4a30; }
+  .voices .faces button:hover { background: #fbeedd1a; }
+  .voices .faces [aria-pressed=true] { background: #fbeedd2e; }
+  .ribbon { background-color: #2b1e18; }
+  .form-live iframe { color-scheme: light; }
+  /* Logos: dark ones turn light, client logos sit on a cream label */
+  .covers img[src*=observador], .covers img[src*=tsf] { filter: invert(1) hue-rotate(180deg); }
+  .clients img { background: #fdf3e4; border-radius: 14px; padding: 11px 16px; height: 78px; }
+  .clients img[src*=nova] { height: 100px; width: auto; max-width: none; padding: 0; margin-block: -11px; clip-path: inset(11% round 14px); }
+}
